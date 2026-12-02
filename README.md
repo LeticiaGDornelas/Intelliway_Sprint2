@@ -30,24 +30,11 @@
 
 
 
-## 👨‍🎓 Integrantes (GrupoMultiAgents — Turma 2TIAOR)
-
-
-
-- Laura de Andrade Castilho — RM568507
+## 👨‍🎓 Integrante (Turma 2TIAOR)
 
 - Leticia Grossi Dornelas — RM568172
 
-- Leonardo Borges Alves da Mota — RM566939
-
-- Bernardo Naves Doti Avelar — RM566867
-
-- David Eduardo da Silva Correia — RM567525
-
-
-
 ---
-
 
 
 ## 👩‍🏫 Professores
