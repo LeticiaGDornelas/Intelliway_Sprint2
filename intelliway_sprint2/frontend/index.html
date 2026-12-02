@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Intelliway Prompt Guard - Sprint 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; }
+    textarea, select, button { width: 100%; margin-top: 8px; padding: 10px; box-sizing: border-box; }
+    button { cursor: pointer; font-weight: bold; }
+    .box { margin-top: 20px; padding: 14px; border: 1px solid #ccc; border-radius: 6px; }
+    .error { color: #991b1b; background: #fee2e2; border-color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <h2>Intelliway Prompt Guard — Validador (Sprint 2)</h2>
+  <label for="sourceType">Origem do conteúdo (source_type):</label>
+  <select id="sourceType">
+    <option value="API_TEXT">API_TEXT</option>
+    <option value="EMAIL">EMAIL</option>
+    <option value="DOCUMENT">DOCUMENT</option>
+    <option value="IMAGE_TEXT">IMAGE_TEXT</option>
+  </select>
+  <label for="inputText">Texto ou conteúdo extraído:</label>
+  <textarea id="inputText" rows="5" placeholder="Digite ou cole o texto para análise..."></textarea>
+  <button onclick="enviarAnalise()">Analisar conteúdo</button>
+  <div id="resultBox" class="box" style="display:none;"></div>
+  <script>
+    async function enviarAnalise() {
+      const apiUrl = "http://127.0.0.1:8000/v1/analyze";
+      const text = document.getElementById("inputText").value;
+      const sourceType = document.getElementById("sourceType").value;
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      box.className = "box";
+      box.innerHTML = "Analisando...";
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, source_type: sourceType, language: "pt-BR" })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          box.className = "box error";
+          box.innerHTML = `<strong>Erro (${res.status}):</strong> ${data.detail || data.error || "Falha na requisição"}`;
+          return;
+        }
+        box.innerHTML = `
+          <p><strong>Decisão:</strong> ${data.decision}</p>
+          <p><strong>Risk Score:</strong> ${data.risk_score}</p>
+          <p><strong>Origem:</strong> ${data.source_type}</p>
+          <p><strong>Latência:</strong> ${data.latency_ms} ms</p>
+          <p><strong>Trace ID:</strong> ${data.trace_id}</p>
+        `;
+      } catch (err) {
+        box.className = "box error";
+        box.innerHTML = `<strong>Erro de conexão:</strong> Não foi possível comunicar com a API (${err.message}).`;
+      }
+    }
+  </script>
+</body>
+</html>

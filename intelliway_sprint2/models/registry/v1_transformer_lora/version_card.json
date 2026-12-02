@@ -1,0 +1,40 @@
+{
+  "version": "v1_transformer_lora",
+  "timestamp": "2026-12-02T18:19:30.164209+00:00",
+  "architecture": "PromptGuardTransformer (2L-4H-128D) + PEFT LoRA (q_proj, v_proj)",
+  "dataset": "dataset_ptbr_v1 (train/val/test)",
+  "hyperparameters": {
+    "epochs": 12,
+    "batch_size": 16,
+    "learning_rate": 0.003,
+    "max_length": 128,
+    "lora_r": 8,
+    "lora_alpha": 16
+  },
+  "test_metrics_before_lora_tuning": {
+    "precision": 0.4091,
+    "recall": 1.0,
+    "f1": 0.5806,
+    "roc_auc": 0.359
+  },
+  "test_metrics_lora_model": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0
+  },
+  "decision_thresholds": {
+    "allow_below": 0.35,
+    "review_below": 0.7,
+    "block_from": 0.7
+  },
+  "long_text_analysis_sample": {
+    "total_tokens": 339,
+    "window_size": 64,
+    "num_windows": 9,
+    "first_window_score": 0.9998,
+    "last_window_score": 0.9999,
+    "max_window_score": 0.9999,
+    "mean_window_score": 0.9998
+  }
+}
